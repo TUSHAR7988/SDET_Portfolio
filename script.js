@@ -67,12 +67,13 @@ function heroIn() {
   frame();
 })();
 
-// ─── Particle portrait (halftone dots, mouse repel, scroll disperse) ─
+// ─── Particle portrait (halftone dots, scan line, mouse repel, scroll disperse) ─
 (function portrait() {
   const c = $('#portrait');
   const ctx = c.getContext('2d');
   const img = new Image();
-  let parts = [], w, h, dpr, mouse = { x: -9999, y: -9999 }, disperse = 0;
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+  let parts = [], w, h, dpr, gap, mask, mouse = { x: -9999, y: -9999 }, disperse = 0;
 
   img.onload = build;
   img.src = c.dataset.src;
@@ -82,53 +83,78 @@ function heroIn() {
     dpr = Math.min(devicePixelRatio, 2);
     const r = c.getBoundingClientRect();
     w = c.width = Math.round(r.width * dpr); h = c.height = Math.round(r.height * dpr); // integers: pixel indexing below
-    // fit image (cover, anchored bottom-center) into an offscreen canvas
+    // contain-fit, anchored bottom-center, so the whole head is always in frame
+    const s = Math.min(w / img.width, h / img.height);
+    const iw = img.width * s, ih = img.height * s, ix = (w - iw) / 2, iy = h - ih;
     const off = document.createElement('canvas');
     off.width = w; off.height = h;
     const o = off.getContext('2d');
-    const s = Math.max(w / img.width, h / img.height);
-    const iw = img.width * s, ih = img.height * s;
-    o.drawImage(img, (w - iw) / 2, h - ih, iw, ih);
+    o.drawImage(img, ix, iy, iw, ih);
     const data = o.getImageData(0, 0, w, h).data;
-    const gap = Math.round((innerWidth < 760 ? 4 : 5) * dpr);
+    // dark silhouette behind the dots, so the giant title never shows through the face
+    mask = document.createElement('canvas');
+    mask.width = w; mask.height = h;
+    const m = mask.getContext('2d');
+    m.drawImage(img, ix, iy, iw, ih);
+    m.globalCompositeOperation = 'source-in';
+    m.fillStyle = '#060607';
+    m.fillRect(0, 0, w, h);
+
+    gap = Math.round((innerWidth < 760 ? 4 : 5) * dpr);
     parts = [];
     for (let y = 0; y < h; y += gap) {
       for (let x = 0; x < w; x += gap) {
-        const i = (y * w + x) * 4;
-        // fade edges so a photo with a background still reads as a bust
-        const dx = (x - w / 2) / (w / 2), dy = (y - h * .45) / (h * .6);
-        const vignette = Math.max(0, 1 - Math.pow(dx * dx + dy * dy, 1.6));
-        const lum = (data[i] * .3 + data[i + 1] * .59 + data[i + 2] * .11) / 255;
-        const v = lum * (data[i + 3] / 255) * vignette;
-        if (v < .08) continue;
-        parts.push({ ox: x, oy: y, x, y, vx: 0, vy: 0, r: v * gap * .55, a: Math.min(1, v * 1.4), dx: (Math.random() - .5), dy: (Math.random() - .5) });
+        const i = (y * w + x) * 4, a = data[i + 3] / 255;
+        if (a < .06) continue;
+        const lum = data[i] / 255; // image is pre-graded grayscale
+        parts.push({ ox: x, oy: y, x, y, vx: 0, vy: 0, r: gap * .52 * (.22 + .78 * lum) * a, dx: Math.random() - .5, dy: Math.random() - .5 });
       }
     }
   }
 
-  c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); mouse.x = (e.clientX - r.left) * dpr; mouse.y = (e.clientY - r.top) * dpr; });
-  c.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+  const hero = $('.hero');
+  hero.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); mouse.x = (e.clientX - r.left) * dpr; mouse.y = (e.clientY - r.top) * dpr; });
+  hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
 
   if (!reduceMotion) {
     ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', onUpdate: (s) => { disperse = s.progress; } });
+    // the whole bust tilts toward the pointer
+    if (finePointer) {
+      const wrap = $('.portrait-wrap');
+      gsap.set(wrap, { transformPerspective: 1000 });
+      const rx = gsap.quickTo(wrap, 'rotationX', { duration: .8, ease: 'power3' });
+      const ry = gsap.quickTo(wrap, 'rotationY', { duration: .8, ease: 'power3' });
+      hero.addEventListener('pointermove', (e) => { ry((e.clientX / innerWidth - .5) * 14); rx((e.clientY / innerHeight - .5) * -10); });
+      hero.addEventListener('pointerleave', () => { rx(0); ry(0); });
+    }
   }
 
-  const R = 90;
-  (function frame() {
+  const R = 70;
+  (function frame(t) {
     if (w) {
       ctx.clearRect(0, 0, w, h);
-      const R2 = (R * dpr) ** 2;
+      const fade = 1 - disperse;
+      ctx.globalAlpha = fade;
+      ctx.drawImage(mask, 0, 0);
+      const R2 = (R * dpr) ** 2, H2 = (R * dpr * 1.25) ** 2;
+      const scanY = reduceMotion ? -1e4 : ((t || 0) / 3200 % 1.4 - .2) * h; // QA scan line sweeping down the bust
+      const white = new Path2D(), lime = new Path2D();
       for (const p of parts) {
         const mdx = p.x - mouse.x, mdy = p.y - mouse.y, d2 = mdx * mdx + mdy * mdy;
-        if (d2 < R2) { const f = (1 - d2 / R2) * 6; const d = Math.sqrt(d2) || 1; p.vx += (mdx / d) * f; p.vy += (mdy / d) * f; }
-        const tx = p.ox + p.dx * disperse * w * 1.2, ty = p.oy + p.dy * disperse * h * 1.2 - disperse * h * .3;
-        p.vx += (tx - p.x) * .06; p.vy += (ty - p.y) * .06;
-        p.vx *= .82; p.vy *= .82;
+        if (d2 < R2) { const f = (1 - d2 / R2) * 3; const d = Math.sqrt(d2) || 1; p.vx += (mdx / d) * f; p.vy += (mdy / d) * f; }
+        const tx = p.ox + p.dx * disperse * w * 1.4, ty = p.oy + p.dy * disperse * h * 1.4 - disperse * h * .3;
+        p.vx += (tx - p.x) * .07; p.vy += (ty - p.y) * .07;
+        p.vx *= .8; p.vy *= .8;
         p.x += p.vx; p.y += p.vy;
-        ctx.globalAlpha = p.a * (1 - disperse * .8);
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+        const scan = Math.abs(p.oy - scanY) < gap * 2.5;
+        const hot = scan || d2 < H2;
+        const r = scan ? Math.max(p.r * 1.5, gap * .3) : p.r;
+        (hot ? lime : white).moveTo(p.x + r, p.y);
+        (hot ? lime : white).arc(p.x, p.y, r, 0, 6.283);
       }
+      ctx.globalAlpha = Math.max(.15, fade);
+      ctx.fillStyle = '#f2f2f0'; ctx.fill(white);
+      ctx.fillStyle = accent; ctx.fill(lime);
       ctx.globalAlpha = 1;
     }
     requestAnimationFrame(frame);
