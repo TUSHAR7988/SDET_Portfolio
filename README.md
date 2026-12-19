@@ -1,180 +1,49 @@
-SDET Portfolio - Tushar Sharma
-Professional portfolio website showcasing QA Engineering and Test Automation expertise.
+# Tushar Sharma · SDET Portfolio
 
-🚀 Quick Start
-⚡ One-Click Start (Easiest)
-Option 1: Standard Server
+A dark, 3D, scroll-driven portfolio for an SDET / QA automation engineer.
 
-Double-click START-HERE.bat
-Server starts and browser opens automatically
-Basic server without auto-reload
-Option 2: With Auto-Reload (Recommended for Development)
+**Live:** https://tushar-portfolio-7988.netlify.app/
 
-Double-click START-HERE-WITH-RELOAD.bat
-Server starts with file watching
-Browser opens automatically
-Changes auto-reload without manual refresh
-Option 3: Stop Server
+## Highlights
 
-Double-click stop-server.bat
-Closes all server processes
-📦 Installation
-First Time Setup (for Auto-Reload)
-Install Node.js dependencies:
+- **Hero:** giant "EXPLORE MY PORTFOLIO" type behind an interactive halftone particle portrait. It reacts to the mouse, tilts in 3D and disperses on scroll.
+- **Warp starfield** background that speeds up with scroll velocity, plus a light-beam intro.
+- **Experience:** a pinned 3D drum that rotates through roles, education and certifications.
+- **Projects:** a curved 3D carousel (scroll or drag) of public repos and company work.
+- **Skills:** animated rings and flip-in cards. Scroll-triggered motion in every section.
+- **Command palette** (Ctrl/⌘ + K), copy-email button, magnetic buttons.
+- Respects `prefers-reduced-motion` and works on mobile.
 
-npm install
-This installs http-server for auto-reload functionality.
+## Tech stack
 
-OR Install Python dependencies (Alternative):
+Plain HTML, CSS and JavaScript with [GSAP](https://gsap.com/) + ScrollTrigger (vendored in `vendor/`). Canvas 2D for the portrait and starfield, CSS 3D transforms for the drum and carousel. No build step.
 
-pip install -r requirements.txt
-🛠️ Usage Methods
-Method 1: Batch Files (Windows - Easiest)
-Standard Server
-# Double-click or run:
-START-HERE.bat
-# or
-start-server.bat
-Server with Auto-Reload
-# Double-click or run:
-START-HERE-WITH-RELOAD.bat
-Stop Server
-stop-server.bat
-Method 2: npm Scripts (Cross-Platform)
-Standard Server:
+## Project structure
 
-npm start          # Start server and open browser
-npm run serve      # Start server only
-npm run dev        # Start server with auto-reload (no cache)
-npm run watch      # Start server with file watching (auto-reload)
-Python Server:
+```
+index.html            page markup
+mypage.css            styles, 3D layouts, responsive rules
+script.js             animations, canvas effects, command palette
+vendor/               gsap.min.js, ScrollTrigger.min.js
+tushar-portrait.webp  cut-out photo used by the particle portrait
+tushar.webp           social preview image
+Tushar-SDET.pdf       resume
+```
 
-npm run start:python    # Use Python HTTP server
-Stop Server:
+## Run locally
 
-# Press Ctrl+C in the terminal
-# or run stop-server.bat (Windows only)
-Method 3: Python Script with Auto-Reload
-# Install dependencies first
-pip install watchdog
+Any static server works:
 
-# Run the server
-python server-with-reload.py
-Method 4: Manual Commands
-Node.js (with auto-reload):
-
-npx http-server . -p 5500 -o -c-1
-Python (standard):
-
+```bash
 python -m http.server 5500
-📁 Project Structure
-tushar/
-├── index.html                      # Main HTML file
-├── mypage.css                      # Stylesheet
-├── script.js                       # JavaScript functionality
-├── tushar.jpg                      # Profile image
-│
-├── START-HERE.bat                  # One-click standard server
-├── START-HERE-WITH-RELOAD.bat      # One-click server with auto-reload
-├── start-server.bat                # Standard batch file
-├── stop-server.bat                 # Stop server script
-│
-├── server-with-reload.py           # Python server with auto-reload
-├── requirements.txt                # Python dependencies
-│
-├── package.json                    # npm configuration
-├── .gitignore                      # Git ignore file
-└── README.md                       # This file
-✨ Features
-Server Features
-✅ Auto-Reload: Changes reflect instantly without manual refresh
-✅ One-Click Start: Double-click to start server
-✅ Browser Auto-Open: Browser opens automatically
-✅ Stop Script: Easy server shutdown
-✅ Multiple Methods: Choose what works best for you
-Portfolio Features
-✅ Responsive Design: Works on all devices
-✅ Modern Animations: Smooth transitions and effects
-✅ Interactive JavaScript: Engaging user experience
-✅ Professional UI/UX: Clean and modern design
-✅ Mobile Friendly: Optimized for mobile viewing
-🎯 Development Workflow
-Start Development Server:
+# then open http://localhost:5500
+```
 
-# Option A: Double-click
-START-HERE-WITH-RELOAD.bat
+## Deploy
 
-# Option B: npm
-npm run watch
+Netlify deploys `main` automatically. Pull requests get a deploy preview.
 
-# Option C: Python
-python server-with-reload.py
-Make Changes:
+## Contact
 
-Edit HTML, CSS, or JS files
-Save your changes
-Browser auto-reloads (if using auto-reload mode)
-Stop Server:
-
-# Option A: Double-click
-stop-server.bat
-
-# Option B: Press Ctrl+C in terminal
-🔧 Available npm Scripts
-Script	Description
-npm start	Start server and open browser
-npm run serve	Start server only
-npm run dev	Start with auto-reload (no cache)
-npm run watch	Start with file watching
-npm run server	Same as dev (auto-reload)
-npm run start:python	Use Python HTTP server
-npm run stop	Instructions to stop server
-📝 Configuration
-Change Port Number
-If port 5500 is busy, change it in:
-
-Batch files: Edit the port number (5500) in .bat files
-package.json: Update port in scripts (5500)
-Python script: Change PORT = 5500 in server-with-reload.py
-Default Settings
-Port: 5500
-URL: http://localhost:5500/index.html
-Cache: Disabled for development (auto-reload mode)
-🔍 Troubleshooting
-Port Already in Use?
-Option 1: Use different port
-
-# Change 5500 to 8080 in batch files or:
-npx http-server . -p 8080 -o
-Option 2: Stop existing server
-
-stop-server.bat
-Node.js Not Found?
-Install Node.js from: https://nodejs.org/
-Restart your terminal/PowerShell
-Run npm install to install dependencies
-Python Not Found?
-Install Python from: https://www.python.org/downloads/
-Check "Add Python to PATH" during installation
-For auto-reload, install watchdog: pip install watchdog
-Browser Doesn't Open?
-Manually navigate to: http://localhost:5500/index.html
-
-Auto-Reload Not Working?
-Make sure you're using START-HERE-WITH-RELOAD.bat or npm run watch
-Check that files are saved properly
-Try refreshing browser manually (F5)
-Check browser console for errors
-💡 Tips
-For Development: Use auto-reload mode (START-HERE-WITH-RELOAD.bat)
-For Testing: Use standard server (START-HERE.bat)
-Multiple Servers: Run different ports for multiple projects
-Browser DevTools: Press F12 to open developer tools
-📧 Contact
-Email: tushar07988@gmail.com
-LinkedIn: linkedin.com/in/tushar-sharma-b31959225
-GitHub: github.com/TUSHAR7988
-📄 License
-MIT License - Feel free to use and modify for your own portfolio!
-
-© 2024 Tushar Sharma. All rights reserved.
+- GitHub: [TUSHAR7988](https://github.com/TUSHAR7988)
+- Resume: [Tushar-SDET.pdf](Tushar-SDET.pdf)
