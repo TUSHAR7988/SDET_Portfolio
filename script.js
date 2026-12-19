@@ -90,7 +90,7 @@ function heroIn() {
     const iw = img.width * s, ih = img.height * s;
     o.drawImage(img, (w - iw) / 2, h - ih, iw, ih);
     const data = o.getImageData(0, 0, w, h).data;
-    const gap = Math.round((innerWidth < 760 ? 5 : 6) * dpr);
+    const gap = Math.round((innerWidth < 760 ? 4 : 5) * dpr);
     parts = [];
     for (let y = 0; y < h; y += gap) {
       for (let x = 0; x < w; x += gap) {
@@ -176,7 +176,7 @@ $$('[data-count]').forEach((el) => {
     { g: 'describe("Tushar Sharma")' },
     { t: 'writes test plans from scratch', ms: 112 },
     { t: 'builds Playwright + Appium frameworks', ms: 248 },
-    { t: 'reaches ~85% regression coverage', ms: 164 },
+    { t: 'reaches 60% Android regression coverage', ms: 164 },
     { g: 'describe("AI quality")' },
     { t: 'validates LLM output with schemas', ms: 301 },
     { t: 'tests guardrails & fallback logic', ms: 187 },
@@ -251,6 +251,7 @@ $$('[data-count]').forEach((el) => {
   const cards = $$('.pcard', ring);
   const step = 360 / cards.length;
   cards.forEach((c, i) => c.style.setProperty('--i', i));
+  ring.style.setProperty('--step', step + 'deg');
   let scrollRot = 0, dragRot = 0, current = -1;
   const capT = $('#capTitle'), capM = $('#capMeta');
 

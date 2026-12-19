@@ -254,12 +254,12 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 2px 6px; border-r
 .carousel-hint { margin-left: auto; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
 .carousel-viewport {
   --card-w: min(420px, 70vw); --card-h: calc(var(--card-w) * .66);
-  --r: calc(var(--card-w) * 1.05);
+  --r: calc(var(--card-w) * 1.32); /* 8 cards at 45deg need r > w / (2·tan 22.5deg) */
   perspective: 1400px; display: grid; place-items: center; cursor: grab; touch-action: pan-y;
 }
 .carousel-viewport.dragging { cursor: grabbing; }
 .carousel { position: relative; width: var(--card-w); height: var(--card-h); transform-style: preserve-3d; will-change: transform; }
-.pcard { position: absolute; inset: 0; transform: rotateY(calc(var(--i) * 60deg)) translateZ(var(--r)); backface-visibility: hidden; -webkit-backface-visibility: hidden; display: block; }
+.pcard { position: absolute; inset: 0; transform: rotateY(calc(var(--i) * var(--step, 45deg))) translateZ(var(--r)); backface-visibility: hidden; -webkit-backface-visibility: hidden; display: block; }
 .pcard-inner {
   position: relative; width: 100%; height: 100%; border-radius: 18px; overflow: hidden;
   border: 1px solid var(--border-strong); padding: 22px;
@@ -281,6 +281,9 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 2px 6px; border-r
 .v5 { background: #0b0b0d; background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px); background-size: 14px 14px; }
 .v6 { background: var(--accent); color: var(--accent-ink); }
 .v6 .pnum, .v6 .plog { color: rgba(0, 0, 0, .6); }
+.v7 { background: radial-gradient(circle at 75% 25%, rgba(167, 139, 250, .55), transparent 55%), #100e16; }
+.v8 { background: linear-gradient(160deg, #2a2a2e, #0b0b0d); }
+.v8 .pbig { -webkit-text-stroke: 1.5px var(--text); color: transparent; }
 .carousel-caption { text-align: center; }
 .cap-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.1; }
 .cap-meta { font-size: 13px; color: var(--muted); }
@@ -330,6 +333,8 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 2px 6px; border-r
 }
 @media (max-width: 760px) {
   .menu-btn { display: inline-flex; }
+  .nav-actions { margin-left: auto; }
+  .hero-name { text-shadow: 0 4px 24px rgba(0, 0, 0, .8); }
   .kbd-hint { display: none; }
   .nav-wrap { mix-blend-mode: normal; }
   .nav-links {

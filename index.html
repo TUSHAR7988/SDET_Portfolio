@@ -63,12 +63,12 @@
       </div>
 
       <div class="portrait-wrap">
-        <canvas id="portrait" data-src="tushar.webp" aria-label="Particle portrait of Tushar Sharma" role="img"></canvas>
+        <canvas id="portrait" data-src="tushar-portrait.webp" aria-label="Particle portrait of Tushar Sharma" role="img"></canvas>
         <!-- floating QA "agents" -->
         <span class="agent a1 mono"><i></i>assert.visible ✓</span>
         <span class="agent a2 mono"><i></i>GET /api 200</span>
         <span class="agent a3 mono"><i></i>e2e.spec passed</span>
-        <span class="agent a4 mono"><i></i>coverage 85%</span>
+        <span class="agent a4 mono"><i></i>coverage 60%</span>
         <span class="agent a5 mono"><i></i>llm.guardrail ok</span>
       </div>
 
@@ -76,7 +76,7 @@
         <p class="hello">Hello, I'm</p>
         <p class="hero-name">TUSHAR<br>SHARMA<span class="dot">.</span></p>
         <a href="#contact" class="status-chip">
-          <span class="pulse-dot" aria-hidden="true"></span> Open to SDET roles
+          <span class="pulse-dot" aria-hidden="true"></span> Open to SDET roles · immediate joiner
         </a>
       </div>
 
@@ -103,8 +103,8 @@
 
         <div class="about-row">
           <ul class="stats">
-            <li><b data-count="85">0</b><span>%</span><small>Appium regression coverage</small></li>
-            <li><b data-count="73">0</b><span></span><small>dashboards verified</small></li>
+            <li><b data-count="60">0</b><span>%</span><small>Android regression coverage</small></li>
+            <li><b data-count="2">0</b><span>+ yrs</span><small>in quality engineering</small></li>
             <li><b data-count="9">0</b><span></span><small>concurrent releases tested</small></li>
             <li><b data-count="9.39" data-decimals="2">0</b><span></span><small>CGPA, Chitkara University</small></li>
           </ul>
@@ -145,16 +145,16 @@
         <div class="drum-viewport">
           <div class="drum" id="drum">
             <article class="face">
-              <header><span class="badge"><span class="pulse-dot" aria-hidden="true"></span> current</span><span class="mono dim">May 2026 – Present</span></header>
+              <header><span class="mono dim">May 2026 – Aug 2026</span></header>
               <h3>QA / SDET Engineer</h3>
               <p class="org">Lazulite Technology Services · Dubai, Remote</p>
               <ul>
-                <li>Wrote the company's first QA Test Plan for a multi-tenant CRM + AI-copilot SaaS.</li>
-                <li>Built the QA process: smoke/functional/regression gates, Jira, SLA defect ownership.</li>
-                <li>Automation roadmap: Playwright E2E, Vitest/Supertest APIs, pytest for the AI agent.</li>
-                <li>LLM validation for non-deterministic output: schemas, guardrails, fallbacks.</li>
+                <li>Set up QA from scratch for a multi-tenant SaaS CRM: reviews, test plans, triage, release sign-offs.</li>
+                <li>Wrote the QA Test Plan: strategy, environments, severity, defect lifecycle, quality gates.</li>
+                <li>Built a Playwright + TypeScript E2E framework with POM, fixtures and storageState auth.</li>
+                <li>Designed contract/schema and guardrail tests for the platform's AI agent, Lumen.</li>
               </ul>
-              <p class="chips mono">Playwright · Vitest · Supertest · pytest · PostgreSQL · Jira</p>
+              <p class="chips mono">Playwright · TypeScript · POM · pytest · PostgreSQL · Jira</p>
             </article>
             <article class="face">
               <header><span class="mono dim">Aug 2024 – May 2026</span></header>
@@ -162,11 +162,11 @@
               <p class="org">Superfone · Bengaluru, India</p>
               <ul>
                 <li>Owned quality for an AI business phone dialer and CRM, from telephony to Android.</li>
-                <li>Appium suites in Java + TestNG reaching ~85% regression coverage.</li>
-                <li>Validated SIP call flows, FCM notifications and AI receptionist fallbacks.</li>
-                <li>Verified call events and CRM payloads with Charles Proxy and Firebase.</li>
+                <li>Built Appium + Java + TestNG frameworks with POM, reaching 60% regression coverage.</li>
+                <li>Led edge-case testing of the AI Receptionist and AI sales call agent: intents, LLM behaviour, fallbacks.</li>
+                <li>Debugged with Android Studio, ADB, Logcat and Firebase; validated APIs in Postman.</li>
               </ul>
-              <p class="chips mono">Java · Appium · TestNG · Selenium · Firebase · ADB</p>
+              <p class="chips mono">Java · Appium · TestNG · Selenium · Postman · Firebase · ADB</p>
             </article>
             <article class="face">
               <header><span class="mono dim">2020 – 2024</span></header>
@@ -249,44 +249,58 @@
 
         <div class="carousel-viewport" id="carouselViewport">
           <div class="carousel" id="carousel">
-            <article class="pcard" data-title="CRM Test Automation" data-meta="Playwright · Vitest · Supertest · pytest">
+            <a class="pcard" href="https://github.com/TUSHAR7988/surpluss-catalogue-qa" target="_blank" rel="noopener" data-title="Surpluss catalogue QA audit" data-meta="Vitest · Playwright · Next.js · Prisma · GitHub ↗">
               <div class="pcard-inner v1">
-                <span class="pnum mono">01</span>
-                <p class="pbig">CRM<br>QA</p>
-                <div class="plog mono"><span>✓ contacts.create 142ms</span><span>✓ deals.pipeline 98ms</span><span>✓ copilot.schema 311ms</span></div>
+                <span class="pnum mono">01 ↗</span>
+                <p class="pbig">8<br>BUGS</p>
+                <div class="plog mono"><span>✗ staff can delete catalogue</span><span>✗ listing IDOR via id swap</span><span>✓ 22 tests document each bug</span></div>
               </div>
-            </article>
-            <article class="pcard" data-title="Finished-match monitor" data-meta="Python · Playwright · Async · Concurrency">
+            </a>
+            <a class="pcard" href="https://github.com/TUSHAR7988/mini-rag-ai" target="_blank" rel="noopener" data-title="Hybrid RAG PDF chatbot" data-meta="Python · LangChain · FAISS · BM25 · Ollama · GitHub ↗">
+              <div class="pcard-inner v4">
+                <span class="pnum mono">02 ↗</span>
+                <p class="pbig">RAG<br>BOT</p>
+                <div class="plog mono"><span>● FAISS semantic search</span><span>● BM25 keyword search</span><span>✓ cross-encoder rerank</span></div>
+              </div>
+            </a>
+            <a class="pcard" href="https://github.com/TUSHAR7988/sofascore-finished-match-tracker" target="_blank" rel="noopener" data-title="SofaScore finished-match tracker" data-meta="Python · Playwright async · Semaphores · GitHub ↗">
               <div class="pcard-inner v2">
-                <span class="pnum mono">02</span>
+                <span class="pnum mono">03 ↗</span>
                 <p class="pbig">LIVE<br>WATCH</p>
-                <div class="plog mono"><span>● polling 24 matches</span><span>✓ FT detected 90+4'</span></div>
+                <div class="plog mono"><span>● polling live events 24/7</span><span>✓ FT detected within seconds</span></div>
+              </div>
+            </a>
+            <article class="pcard" data-title="CRM E2E framework" data-meta="Company project · Playwright · TypeScript · POM · storageState">
+              <div class="pcard-inner v5">
+                <span class="pnum mono">04</span>
+                <p class="pbig">CRM<br>E2E</p>
+                <div class="plog mono"><span>✓ auth.storageState</span><span>✓ fixtures + dotenv</span><span>✓ multi-tenant RBAC</span></div>
               </div>
             </article>
-            <a class="pcard" href="https://tscindo.com" target="_blank" rel="noopener" data-title="TSCINDO web automation" data-meta="Java · Selenium · TestNG · REST Assured">
+            <article class="pcard" data-title="AI agent QA" data-meta="Company project · LLM contract, schema & guardrail testing">
+              <div class="pcard-inner v7">
+                <span class="pnum mono">05</span>
+                <p class="pbig">LLM<br>QA</p>
+                <div class="plog mono"><span>✓ intent recognition</span><span>✓ transfer / fallback</span><span>✓ schema contract</span></div>
+              </div>
+            </article>
+            <article class="pcard" data-title="Superfone Android automation" data-meta="Company project · Appium · Java · TestNG · 60% regression">
               <div class="pcard-inner v3">
-                <span class="pnum mono">03 ↗</span>
+                <span class="pnum mono">06</span>
+                <p class="pbig">DIAL<br>ER</p>
+                <div class="plog mono"><span>✓ dialer.call</span><span>✓ ai.receptionist</span><span>✓ review.campaign</span></div>
+              </div>
+            </article>
+            <a class="pcard" href="https://tscindo.com" target="_blank" rel="noopener" data-title="TSCINDO web automation" data-meta="Freelance · Selenium · TestNG · REST Assured · site ↗">
+              <div class="pcard-inner v8">
+                <span class="pnum mono">07 ↗</span>
                 <p class="pbig">TSC<br>INDO</p>
                 <div class="plog mono"><span>✓ POM · data-driven</span><span>✓ REST Assured</span></div>
               </div>
             </a>
-            <article class="pcard" data-title="Superfone Android automation" data-meta="Appium · Java · TestNG · Regression">
-              <div class="pcard-inner v4">
-                <span class="pnum mono">04</span>
-                <p class="pbig">DIAL<br>ER</p>
-                <div class="plog mono"><span>✓ call.handling</span><span>✓ deeplink.open</span><span>✓ waba.template</span></div>
-              </div>
-            </article>
-            <a class="pcard" href="https://github.com/TUSHAR7988" target="_blank" rel="noopener" data-title="More on GitHub" data-meta="Code, experiments and frameworks">
-              <div class="pcard-inner v5">
-                <span class="pnum mono">05 ↗</span>
-                <p class="pbig">GIT<br>HUB</p>
-                <div class="plog mono"><span>@TUSHAR7988</span></div>
-              </div>
-            </a>
             <a class="pcard" href="#contact" data-title="Your product next?" data-meta="Let's make it bug-free">
               <div class="pcard-inner v6">
-                <span class="pnum mono">06</span>
+                <span class="pnum mono">08</span>
                 <p class="pbig">YOUR<br>APP?</p>
                 <div class="plog mono"><span>○ pending review</span></div>
               </div>
@@ -295,8 +309,8 @@
         </div>
 
         <div class="carousel-caption container">
-          <p class="cap-title" id="capTitle">CRM Test Automation</p>
-          <p class="cap-meta mono" id="capMeta">Playwright · Vitest · Supertest · pytest</p>
+          <p class="cap-title" id="capTitle">Surpluss catalogue QA audit</p>
+          <p class="cap-meta mono" id="capMeta">Vitest · Playwright · Next.js · Prisma · GitHub ↗</p>
         </div>
       </div>
     </section>
@@ -307,7 +321,7 @@
       <div class="container contact-inner">
         <span class="eyebrow mono">05 / contact</span>
         <h2 class="contact-title"><span class="line">LET'S SHIP</span><span class="line">SOMETHING</span><span class="line accent">BUG-FREE<span class="dot">.</span></span></h2>
-        <p class="contact-sub">Open to SDET roles, automation leadership and freelance QA. I usually reply within a day.</p>
+        <p class="contact-sub">Open to SDET roles and available to join immediately. I usually reply within a day.</p>
         <div class="contact-actions">
           <button class="btn btn-primary magnetic" id="copyEmail" data-email="tushar07988@gmail.com"><i class="fas fa-copy" aria-hidden="true"></i> tushar07988@gmail.com</button>
           <a href="Tushar-SDET.pdf" class="btn btn-ghost magnetic" download><i class="fas fa-download" aria-hidden="true"></i> Resume</a>
