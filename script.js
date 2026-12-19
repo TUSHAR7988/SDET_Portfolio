@@ -363,8 +363,8 @@ $('#copyEmail').addEventListener('click', copyEmail);
   wrap.addEventListener('click', (e) => { if (e.target.hasAttribute('data-close')) close(); });
   input.addEventListener('input', () => { sel = 0; render(); });
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % filtered.length; mark(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + filtered.length) % filtered.length; mark(); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (filtered.length) { sel = (sel + 1) % filtered.length; mark(); } }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (filtered.length) { sel = (sel - 1 + filtered.length) % filtered.length; mark(); } }
     else if (e.key === 'Enter') { e.preventDefault(); exec(sel); }
     else if (e.key === 'Tab') { e.preventDefault(); } // keep focus trapped in the dialog
   });
